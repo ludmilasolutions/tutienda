@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuTienda - Plataforma de Pedidos para Locales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6f42c1;
+            --success: #1cc88a;
+            --warning: #f6c23e;
+            --danger: #e74a3b;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+        }
+        
+        body {
+            background-color: var(--light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #444;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(90deg, rgba(78,115,223,0.9) 0%, rgba(111,66,193,0.9) 100%), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .store-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+            height: 100%;
+        }
+        
+        .store-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 2rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .store-img {
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .category-filter {
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-btn {
+            margin: 0.2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a5fcc;
+            border-color: #3a5fcc;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .pricing-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        footer {
+            background-color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .how-it-works-step {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            height: 100%;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            height: 100%;
+        }
+        
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-shop"></i> TuTienda
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">Cómo Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Precios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">Preguntas Frecuentes</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar Sesión</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Registrar Local</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">Conectamos clientes con tus productos</h1>
+            <p class="lead mb-5">La plataforma perfecta para que tu local llegue a más clientes y aumentes tus ventas</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="search-box">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg" placeholder="¿Qué estás buscando?">
+                            <button class="btn btn-primary" type="button">
+                                <i class="bi bi-search"></i> Buscar
+                            </button>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <select class="form-select">
+                                    <option selected>Todas las categorías</option>
+                                    <option>Restaurantes</option>
+                                    <option>Cafeterías</option>
+                                    <option>Supermercados</option>
+                                    <option>Farmacias</option>
+                                    <option>Librerías</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Ubicación">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías populares -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Categorías populares</h2>
+            <div class="row">
+                <div class="col-md-2 col-6 mb-4 text-center">
+                    <div class="card category-card border-0">
+                        <div class="card-body">
+                            <i class="bi bi-cup-hot-fill display-4 text-primary mb-3"></i>
+                            <h5>Cafeterías</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4 text-center">
+                    <div class="card category-card border-0">
+                        <div class="card-body">
+                            <i class="bi bi-egg-fried display-4 text-primary mb-3"></i>
+                            <h5>Restaurantes</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4 text-center">
+                    <div class="card category-card border-0">
+                        <div class="card-body">
+                            <i class="bi bi-basket display-4 text-primary mb-3"></i>
+                            <h5>Supermercados</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4 text-center">
+                    <div class="card category-card border-0">
+                        <div class="card-body">
+                            <i class="bi bi-capsule display-4 text-primary mb-3"></i>
+                            <h5>Farmacias</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4 text-center">
+                    <div class="card category-card border-0">
+                        <div class="card-body">
+                            <i class="bi bi-book display-4 text-primary mb-3"></i>
+                            <h5>Librerías</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4 text-center">
+                    <div class="card category-card border-0">
+                        <div class="card-body">
+                            <i class="bi bi-flower1 display-4 text-primary mb-3"></i>
+                            <h5>Florerías</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locales destacados -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="mb-5 section-title">Locales destacados</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card store-card">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="store-img card-img-top" alt="Cafetería Central">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Cafetería Central</h5>
+                                <span class="badge bg-success">4.8 ★</span>
+                            </div>
+                            <p class="card-text">Café de especialidad y repostería artesanal en el corazón de la ciudad.</p>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted"><i class="bi bi-geo-alt"></i> 1.2 km</span>
+                                <span class="text-muted"><i class="bi bi-clock"></i> 15-25 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card store-card">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="store-img card-img-top" alt="Pizzería Napoli">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Pizzería Napoli</h5>
+                                <span class="badge bg-success">4.7 ★</span>
+                            </div>
+                            <p class="card-text">Auténtica pizza napolitana con ingredientes importados de Italia.</p>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted"><i class="bi bi-geo-alt"></i> 0.8 km</span>
+                                <span class="text-muted"><i class="bi bi-clock"></i> 20-30 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card store-card">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="store-img card-img-top" alt="Supermercado Natural">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Supermercado Natural</h5>
+                                <span class="badge bg-success">4.9 ★</span>
+                            </div>
+                            <p class="card-text">Productos orgánicos y naturales para una alimentación saludable.</p>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted"><i class="bi bi-geo-alt"></i> 2.1 km</span>
+                                <span class="text-muted"><i class="bi bi-clock"></i> 25-40 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline-primary">Ver más locales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section id="how-it-works" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Cómo funciona TuTienda</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="how-it-works-step">
+                        <div class="step-number">1</div>
+                        <i class="bi bi-building display-4 text-primary mb-3"></i>
+                        <h4>Registra tu local</h4>
+                        <p>Crea tu perfil, añade información de contacto, horarios y métodos de entrega.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="how-it-works-step">
+                        <div class="step-number">2</div>
+                        <i class="bi bi-egg-fried display-4 text-primary mb-3"></i>
+                        <h4>Añade tus productos</h4>
+                        <p>Sube imágenes, precios y descripciones de todos los productos que ofreces.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="how-it-works-step">
+                        <div class="step-number">3</div>
+                        <i class="bi bi-cart-check display-4 text-primary mb-3"></i>
+                        <h4>Recibe pedidos</h4>
+                        <p>Gestiona y recibe pedidos a través de tu panel de control personalizado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planes de suscripción -->
+    <section id="pricing" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Planes de suscripción</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card pricing-card">
+                        <div class="pricing-header text-center">
+                            <h4>Plan Básico</h4>
+                            <h2>$49/mes</h2>
+                            <p>Perfecto para pequeños locales</p>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Hasta 50 productos</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Pedidos ilimitados</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Soporte por email</li>
+                                <li class="list-group-item"><i class="bi bi-x-circle text-muted me-2"></i> Estadísticas avanzadas</li>
+                                <li class="list-group-item"><i class="bi bi-x-circle text-muted me-2"></i> Integración con redes sociales</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-outline-primary">Seleccionar plan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card pricing-card">
+                        <div class="pricing-header text-center bg-warning">
+                            <h4>Plan Premium</h4>
+                            <h2>$99/mes</h2>
+                            <p>Recomendado para medianos negocios</p>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Hasta 200 productos</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Pedidos ilimitados</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Soporte prioritario</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Estadísticas avanzadas</li>
+                                <li class="list-group-item"><i class="bi bi-x-circle text-muted me-2"></i> Integración con redes sociales</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-primary">Seleccionar plan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card pricing-card">
+                        <div class="pricing-header text-center bg-dark">
+                            <h4>Plan Enterprise</h4>
+                            <h2>$199/mes</h2>
+                            <p>Para grandes empresas</p>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Productos ilimitados</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Pedidos ilimitados</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Soporte 24/7</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Estadísticas avanzadas</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Integración con redes sociales</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-outline-primary">Seleccionar plan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Lo que dicen nuestros clientes</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="text-center">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Cliente" class="testimonial-avatar">
+                            <h5>María López</h5>
+                            <p class="text-muted">Dueña de Cafetería Central</p>
+                        </div>
+                        <p class="testimonial-text">"Desde que uso TuTienda, mis ventas han aumentado un 40%. La plataforma es intuitiva y mis clientes pueden hacer pedidos fácilmente."</p>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="text-center">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente" class="testimonial-avatar">
+                            <h5>Carlos Rodríguez</h5>
+                            <p class="text-muted">Dueño de Pizzería Napoli</p>
+                        </div>
+                        <p class="testimonial-text">"El panel de control me permite gestionar todos mis pedidos en un solo lugar. Además, la suscripción mensual es muy accesible para mi negocio."</p>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="text-center">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Cliente" class="testimonial-avatar">
+                            <h5>Ana Martínez</h5>
+                            <p class="text-muted">Gerente de Supermercado Natural</p>
+                        </div>
+                        <p class="testimonial-text">"La capacidad de personalizar mi tienda online y la facilidad para actualizar productos ha sido fundamental durante estos tiempos."</p>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>TuTienda</h5>
+                    <p>La plataforma líder para que los locales tengan su propia tienda online y sistema de pedidos.</p>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Inicio</a></li>
+                        <li><a href="#how-it-works" class="text-white text-decoration-none">Cómo funciona</a></li>
+                        <li><a href="#pricing" class="text-white text-decoration-none">Precios</a></li>
+                        <li><a href="#testimonials" class="text-white text-decoration-none">Testimonios</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Legal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Términos de uso</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Privacidad</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contacto</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt me-2"></i> Av. Siempre Viva 742, Springfield</li>
+                        <li><i class="bi bi-telephone me-2"></i> +1 234 567 890</li>
+                        <li><i class="bi bi-envelope me-2"></i> info@tutienda.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 TuTienda. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Iniciar sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="loginPassword">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Recordarme</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar local</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="businessName" class="form-label">Nombre del local</label>
+                            <input type="text" class="form-control" id="businessName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="ownerName" class="form-label">Nombre del propietario</label>
+                            <input type="text" class="form-control" id="ownerName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="registerEmail">
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="registerPassword">
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+                            <input type="password" class="form-control" id="confirmPassword">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="termsAgree">
+                            <label class="form-check-label" for="termsAgree">Acepto los términos y condiciones</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Funcionalidad básica para la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simular búsqueda
+            const searchBtn = document.querySelector('.search-box .btn');
+            searchBtn.addEventListener('click', function() {
+                alert('Búsqueda realizada. En una implementación real, se filtrarían los resultados.');
+            });
+            
+            // Simular selección de plan
+            const planButtons = document.querySelectorAll('.pricing-card .btn');
+            planButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Redirigiendo al proceso de registro con el plan seleccionado.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
